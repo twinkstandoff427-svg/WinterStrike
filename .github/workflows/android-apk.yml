@@ -1,0 +1,39 @@
+name: Build Winter Strike APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    name: Export Android APK
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Prepare output directory
+        run: mkdir -p build
+
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit
+
+      - name: Export debug APK
+        run: godot --headless --path . --export-debug "Android" build/WinterStrike.apk
+
+      - name: Verify APK
+        run: test -s build/WinterStrike.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WinterStrike-Android-APK
+          path: build/WinterStrike.apk
+          if-no-files-found: error
+          retention-days: 14
