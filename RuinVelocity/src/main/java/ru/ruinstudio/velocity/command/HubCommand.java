@@ -14,8 +14,8 @@ public final class HubCommand implements SimpleCommand {
         if(!(inv.source() instanceof Player player)){inv.source().sendMessage(Component.text("Эту команду может использовать только игрок."));return;}
         if(!player.hasPermission("ruinvelocity.hub")){player.sendMessage(Component.text(cfg.message("no-permission")));return;}
         List<String> names=cfg.lobbyServers();
-        names.stream().map(server.getServer()::getServer).flatMap(Optional::stream)
-            .sorted(Comparator.comparingInt(s->s.getPlayersConnected().size()))
+        names.stream().map(name -> server.getServer(name)).flatMap(Optional::stream)
+            .sorted(Comparator.comparingInt((com.velocitypowered.api.proxy.server.RegisteredServer s) -> s.getPlayersConnected().size()))
             .findFirst().ifPresentOrElse(s->player.createConnectionRequest(s).connect().thenAccept(result->{
                 if(!result.isSuccessful()) player.sendMessage(Component.text(cfg.message("lobby-single-overloaded")));
             }),()->player.sendMessage(Component.text(cfg.message("lobby-all-overloaded"))));
