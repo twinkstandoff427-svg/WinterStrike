@@ -22,7 +22,7 @@ public final class PluginConfig {
             root = parsed == null ? new HashMap<>() : parsed;
         }
     }
-    @SuppressWarnings("unchecked") public String message(String key) {
+    public String message(String key) {
         Object messages = root.get("messages");
         if (messages instanceof Map<?,?> map) {
             Object value = map.get(key);
@@ -30,14 +30,17 @@ public final class PluginConfig {
         }
         return "§cСообщение не настроено: " + key;
     }
-    @SuppressWarnings("unchecked") public List<String> lobbyServers() {
+    public List<String> lobbyServers() {
         Object value = root.get("servers");
         if (value instanceof List<?> list) return list.stream().map(String::valueOf).toList();
         return List.of("lobby");
     }
-    @SuppressWarnings("unchecked") public boolean failClosed() {
+    public boolean failClosed() {
         Object settings = root.get("settings");
-        if (settings instanceof Map<?,?> map) Object value = map.get("blacklist-fail-closed"); return Boolean.parseBoolean(value == null ? "false" : String.valueOf(value));
+        if (settings instanceof Map<?,?> map) {
+            Object value = map.get("blacklist-fail-closed");
+            return Boolean.parseBoolean(value == null ? "false" : String.valueOf(value));
+        }
         return false;
     }
 }
