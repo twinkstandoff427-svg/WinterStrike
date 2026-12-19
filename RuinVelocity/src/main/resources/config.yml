@@ -1,0 +1,29 @@
+# RuinVelocity • RuinWorld
+# Автор и владелец: Vlad_mine
+# Список серверов должен совпадать с именами в velocity.toml.
+# YAML: используйте пробелы, не TAB. После изменения перезапустите Velocity.
+settings:
+  blacklist-fail-closed: false
+servers:
+  - lobby
+# Пример нескольких лобби:
+#  - lobby-2
+#  - lobby-3
+messages:
+  prefix: "&bRuinWorld &8» &7"
+  no-permission: "&cУ вас недостаточно прав."
+  blacklist-usage: "&eИспользование: /blacklist <add|remove|list> [игрок]"
+  blacklist-added: "&aИгрок %player% добавлен в чёрный список."
+  blacklist-removed: "&aИгрок %player% удалён из чёрного списка."
+  blacklist-already: "&eИгрок %player% уже находится в чёрном списке."
+  blacklist-not-found: "&eИгрок %player% не найден в чёрном списке."
+  blacklist-kick: "&cВы не можете войти на этот сервер."
+  blacklist-list-empty: "&7Чёрный список пуст."
+  blacklist-list-header: "&bЧёрный список: &f%players%"
+  find-usage: "&eИспользование: /find <игрок>"
+  find-not-found: "&cИгрок %player% не найден онлайн."
+  find-message: "&aИгрок %player% находится на сервере &f%server%&a."
+  hub-usage: "&eИспользование: /hub"
+  lobby-single-overloaded: "&cСервер лобби сейчас недоступен."
+  lobby-all-overloaded: "&cВсе серверы лобби сейчас недоступны."
+  database-error: "&cОшибка базы данных. Подробности в консоли."
