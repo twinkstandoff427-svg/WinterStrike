@@ -37,7 +37,7 @@ public final class PluginConfig {
     }
     @SuppressWarnings("unchecked") public boolean failClosed() {
         Object settings = root.get("settings");
-        if (settings instanceof Map<?,?> map) return Boolean.parseBoolean(String.valueOf(map.getOrDefault("blacklist-fail-closed", false)));
+        if (settings instanceof Map<?,?> map) Object value = map.get("blacklist-fail-closed"); return Boolean.parseBoolean(value == null ? "false" : String.valueOf(value));
         return false;
     }
 }
