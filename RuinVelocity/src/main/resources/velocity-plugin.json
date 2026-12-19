@@ -1,0 +1,9 @@
+{
+  "id": "ruinvelocity",
+  "name": "RuinVelocity",
+  "version": "1.1.3",
+  "description": "Утилиты прокси RuinWorld",
+  "authors": ["Vlad_mine", "RuinStudio"],
+  "url": "https://t.me/RuinStudio",
+  "main": "ru.ruinstudio.velocity.RuinVelocity"
+}
