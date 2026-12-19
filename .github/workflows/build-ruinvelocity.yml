@@ -1,9 +1,6 @@
 name: Build RuinVelocity
 on:
   push:
-    paths:
-      - "RuinVelocity/**"
-      - ".github/workflows/build-ruinvelocity.yml"
   workflow_dispatch:
 permissions:
   contents: read
